@@ -1,0 +1,29 @@
+{
+  "name": "pen",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PEN Student Recruitment Workspace and internal AI Evaluation Lab",
+  "workspaces": [
+    "packages/*",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run build && npm run start -w server",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/rules --noEmit && tsc -p server --noEmit && tsc -p web --noEmit",
+    "seed": "npm run seed -w server",
+    "build:api": "esbuild server/src/vercel.ts --bundle --platform=node --target=node22 --format=cjs --outfile=api/index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0",
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

@@ -1,0 +1,20 @@
+/* Lab-only styles, scoped so they never touch the V6 screens. */
+.lab .banner{padding:12px 16px;margin:16px 0;border-left:4px solid var(--blue);background:#edf5ff}
+.lab .banner.error{border-color:var(--red);background:#fff1f1}
+.lab .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.lab .bar select,.lab textarea{border:0;border-bottom:1px solid #8d8d8d;background:#f4f4f4;padding:10px 12px;min-height:40px;width:100%}
+.lab .bar select{width:auto}
+.lab table{width:100%;border-collapse:collapse;background:#fff}
+.lab th{font-size:12px;text-align:left;font-weight:600;background:#e8e8e8;padding:12px}
+.lab td{padding:12px;border-bottom:1px solid #e0e0e0;vertical-align:top}
+.lab td.pre,.lab .pre{white-space:pre-wrap;font-size:12px}
+.lab tr.row{cursor:pointer;display:table-row}
+.lab tr.row:hover td{background:#f0f0f0}
+.lab .card{background:#fff;padding:24px;margin-top:16px}
+.lab pre.code{background:#161616;color:#f4f4f4;padding:12px;overflow:auto;font-size:12px;white-space:pre-wrap}
+.agent-select{background:#262626;color:#fff;border:1px solid #525252;padding:4px 8px;font-size:12px}
+.shell a.shell-link{color:#c6c6c6;text-decoration:none;font-size:13px}
+.shell a.shell-link:hover{color:#fff}
+.unsaved{font-size:12px;color:var(--muted)}.unsaved.err{color:var(--red)}
+.rec-row{display:grid;grid-template-columns:1fr 1.4fr 90px 160px auto;gap:12px;align-items:end;margin-top:12px}
+@media(max-width:900px){.rec-row{grid-template-columns:1fr 1fr}}
