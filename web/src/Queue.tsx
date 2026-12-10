@@ -2,10 +2,19 @@ import { useCallback, useEffect, useState } from 'react';
 import { api, Queue as Q, QueueRow } from './api';
 import { Status } from './ui';
 
+const ICONS: Record<string, string> = {
+  calendar: 'M3 5h18v16H3zM16 3v4M8 3v4M3 10h18M8 15h3',
+  file: 'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h5',
+  check: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6',
+};
+const UiIcon = ({ name }: { name: string }) => (
+  <svg className="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[name]} /></svg>
+);
+
 const STATS = [
-  { f: 'urgent', label: 'Deadline approaching', sub: 'Within 7 days', color: 'red', n: 'urgent' },
-  { f: 'missing', label: 'Missing fields', sub: '', color: 'orange', n: 'missing' },
-  { f: 'ready', label: 'Ready to convert', sub: '', color: 'green', n: 'ready' },
+  { f: 'urgent', label: 'Deadline approaching', sub: 'Within 7 days', icon: 'calendar', color: 'red', n: 'urgent' },
+  { f: 'missing', label: 'Missing fields', sub: '', icon: 'file', color: 'orange', n: 'missing' },
+  { f: 'ready', label: 'Ready to convert', sub: '', icon: 'check', color: 'green', n: 'ready' },
 ] as const;
 
 function StatusCell({ r }: { r: QueueRow }) {
@@ -41,6 +50,7 @@ export function Queue() {
 
   return (
     <main className="wrap">
+      <section className="queue-hero" aria-label="Work queue overview"><div className="queue-overview">
       <div className="topline">
         <div>
           <div className="eyebrow">Agent workspace / Students</div>
@@ -53,12 +63,14 @@ export function Queue() {
         {STATS.map((s) => (
           <button key={s.f} type="button" className={`stat ${filter === s.f ? 'active' : ''}`} aria-pressed={filter === s.f}
             onClick={() => { setFilter(filter === s.f ? 'all' : s.f); setPage(1); }}>
-            <div className="row"><span className={`dot ${s.color}`} /><span>{s.label}</span></div>
-            <div className="num">{data?.counts[s.n] ?? '–'}</div>
-            <div className="caption">{s.sub}</div>
+            <div className={`stat-icon ${s.color}`}><UiIcon name={s.icon} /></div>
+            <div className="stat-copy"><span className="stat-label">{s.label}</span>
+              <div className="num">{data?.counts[s.n] ?? '–'}</div>
+              <div className="caption">{s.sub}</div></div>
           </button>
         ))}
       </div>
+      </div><div className="queue-art"><img className="campus-art" src="/pen-editorial-art.png" alt="" aria-hidden="true" width="368" height="129" /></div></section>
       <div className="toolbar">
         <div className="search"><span aria-hidden="true">⌕</span>
           <input aria-label="Search students" placeholder="Search by name, email or intake" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />

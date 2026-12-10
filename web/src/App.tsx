@@ -27,7 +27,8 @@ export function App() {
   return (
     <>
       <header className="shell">
-        <a href="#/" className="brand" style={{ color: 'inherit', textDecoration: 'none' }}>PEN Agent Portal</a>
+        <a href="#/" className="brand" style={{ color: 'inherit', textDecoration: 'none' }}>
+          <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M3 5h10l5 5-5 5H3zM3 17h10l5 5H3z" fill="var(--brand-yellow)" /><path d="M18 5h7v10h-7z" fill="var(--brand-purple)" /></svg>PEN Agent Portal</a>
         <span className="sub">Student recruitment</span>
         <div className="right">
           <a className="shell-link" href="#/lab">AI Evaluation Lab · Internal</a>
